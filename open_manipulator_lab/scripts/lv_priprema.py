@@ -46,17 +46,68 @@ class LV2627_priprema():
         # Find closest IK solution to robot pose q0
         # INPUT (1): q_all all IK solutions, 6xN
         # INPUT (2): q0 current joint state configuration
-        # OUTPUT: q 4x1
+        # OUTPUT: q 6x1
 
         # TODO:
 
         # Output
-        q = np.zeros(4)
+        q = np.zeros(6)
+        #q[0] = ..
+        #q[1] = ..
+        #q[2] = ..
+        #q[3] = ..
+        #q[4] = ..
+        #q[5] = ..
         return q
     
     def wrap2PI(self, x):
         return (x-2*pi*floor(x/(2*pi)+0.5))
     
+    def taylor_path(self, w_1 , w_2 , q_0 , tol=0.01):
+        # Function implements the Taylor procedure.
+        # INPUT (1): w_1 cartesian start pose, 6x1 numpy vector
+        # INPUT (2): w_2 cartesian goal pose, 6x1 numpy vector
+        # INPUT (3): q_0 robot joint start state, 4x1 numpy vector
+        # INPUT (4): tol tolerance parameter, Float64
+
+        # OUTPUT: q_traj joint state path 4xN numpy vector,
+        #                each entry is a joint state (N entries)
+
+        # TODO:
+
+        q_traj = []
+        return q_traj
+    
+    def interpolate_q(self, Q, T_param):
+        # Polynomial interpolation using a unique joint space polynome.
+        # Each of the 4 rows of the input matrix Q represents
+        # a vector of joint values the manipulator must achieve.
+        # Function outputs are polynome values sampled at 10 Hz.
+        # INPUT (1): Q joint space path waypoints, Nx4 numpy matrix
+        # INPUT (2): T_param parametric segment time, Nx1 numpy vector
+        # OUTPUT: Q_interp joint space trajectory matrix of the polynome
+        #                  sampled at 10 Hz, Mx4 numpy matrix
+
+        # TODO:
+
+        Q_interp = []
+        return Q_interp
+
+    def ho_cook(self, Q, v_max_lim, a_max_lim, f_s=250):
+        # Function implements the Ho-Cook method of robot arm trajectory planning
+        # with respect to the given velocity limit (v_max_lim)
+        # and the given acceleration limit (a_max_lim).
+        # INPUT (1): Q joint space path waypoints, Nx4 numpy matrix
+        # INPUT (2): v_max_lim joint velocity limit, 4x1 numpy vector
+        # INPUT (3): a_max_lim joint acceleration limit, 4x1 numpy vector
+        # INPUT (4): f_s trajectory sampling frequency, Float64
+        # OUTPUT: Q_hc joint space trajectory sampled at frequency f_s,
+        #              Mx4 numpy matrix
+
+        # TODO:
+
+        Q_hc = []
+        return Q_hc
 
 def main(args=None):
     myORLAB = LV2627_priprema()
@@ -67,7 +118,7 @@ def main(args=None):
     sol_ik = myORLAB.get_ik(sol_dk)
     print('IK: ', sol_ik)
 
-    sol_ik_best = myORLAB.get_closest_ik(sol_ik, [0.0, 0.0, 0.0, 0.0])
+    sol_ik_best = myORLAB.get_closest(sol_ik, [0.0, 0.0, 0.0, 0.0])
     print('Best: ', sol_ik_best)
 
 if __name__ == '__main__':
